@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rabia Sohail — Statistics, Finance & AI Portfolio</title>
+<meta name="description" content="Portfolio of Rabia Sohail: BS Statistics with Finance student, AI content developer and designer in Karachi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1e2;--surface:#fbfaf0;--ink:#232a12;--mute:#5f6544;--line:#d9d6b8;--acc:#5f7021;--acc2:#8a9a2b;--accsoft:#e4e8c4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181d0c;--surface:#222a12;--ink:#eef0d6;--mute:#b3b98f;--line:#38421e;--acc:#b9cc5a;--acc2:#d4e07a;--accsoft:#2f3a14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#181d0c;--surface:#222a12;--ink:#eef0d6;--mute:#b3b98f;--line:#38421e;--acc:#b9cc5a;--acc2:#d4e07a;--accsoft:#2f3a14;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:radial-gradient(circle at 8% 4%,rgba(138,154,43,.28),transparent 38%),radial-gradient(circle at 95% 18%,rgba(212,167,58,.22),transparent 40%),radial-gradient(circle at 50% 75%,rgba(95,112,33,.2),transparent 45%),var(--bg);background-attachment:fixed;color:var(--ink);font:400 1.0625rem/1.65 "Instrument Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;max-width:18ch}
+.lead{color:var(--mute);max-width:60ch;margin:16px 0 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:800 1.25rem "Bricolage Grotesque",sans-serif;text-decoration:none;margin-right:auto}
+.logo i{color:var(--acc);font-style:normal}
+nav a.l{text-decoration:none;color:var(--mute);font-weight:500;font-size:.95rem}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font:600 1rem "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.ib{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:1.1rem}
+/* hero */
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.tag{display:inline-block;background:linear-gradient(100deg,#4a5a1a,#7a8f2a);color:#fff;padding:6px 14px;border-radius:999px;font-weight:600;font-size:.9rem}
+h1{font-size:clamp(3.2rem,9vw,6.6rem);font-weight:800;margin:22px 0 18px}
+h1 span{background:linear-gradient(100deg,#4a5a1a,#8a9a2b 55%,#d4a73a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:1.2rem;color:var(--mute);max-width:46ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.plot{position:relative;border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#4a5a1a,#8a9a2b,#d4a73a) border-box;border-radius:28px;padding:10px;aspect-ratio:1/1;max-height:520px;width:100%}
+.plot canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;border-radius:20px}
+.plot .hud{position:absolute;left:22px;top:18px;font:600 .9rem "Instrument Sans";color:var(--mute);pointer-events:none}
+.plot .hud b{color:var(--acc2);font-size:1.4rem;font-family:"Bricolage Grotesque"}
+.plot .hint{position:absolute;right:20px;bottom:16px;font-size:.82rem;color:var(--mute);pointer-events:none}
+/* about */
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;margin-top:36px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{--k:#5f7021;background:color-mix(in srgb,var(--k) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-top:5px solid var(--k);border-radius:20px;padding:20px}.stat:nth-child(2){--k:#b8860b}.stat:nth-child(3){--k:#7a8f2a}.stat:nth-child(4){--k:#8a6d1f}
+.stat b{display:block;font:800 2.3rem "Bricolage Grotesque";color:var(--k)}
+.stat span{color:var(--mute);font-size:.95rem}
+/* skills */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 22px}
+.tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 18px;border-radius:999px;font:600 .95rem "Instrument Sans";cursor:pointer}
+.tab:hover{border-color:var(--acc)}.tab[aria-selected="true"]{background:linear-gradient(100deg,#4a5a1a,#7a8f2a);border-color:transparent;color:#fff}
+.chips{display:flex;gap:10px;flex-wrap:wrap;min-height:120px}
+.chip{--k:#5f7021;background:color-mix(in srgb,var(--k) 16%,var(--surface));border:1.5px solid color-mix(in srgb,var(--k) 50%,transparent);padding:12px 20px;border-radius:14px;font-weight:600;animation:pop .35s both}.chip:nth-child(5n+2){--k:#b8860b}.chip:nth-child(5n+3){--k:#8a9a2b}.chip:nth-child(5n+4){--k:#6b7d24}.chip:nth-child(5n+5){--k:#a67c1a}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+/* projects */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--acc)}
+.card.hide{display:none}
+.art{position:relative;overflow:hidden;height:150px;display:flex;align-items:flex-end;justify-content:space-between;padding:16px 20px;color:#fff;font:800 1.5rem "Bricolage Grotesque";background:linear-gradient(135deg,var(--c1),var(--c2))}
+.art small{font:600 .8rem "Instrument Sans";background:rgba(0,0,0,.28);padding:4px 10px;border-radius:999px}
+.art::after{content:"";position:absolute;right:-30px;top:-34px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.24)}.art::before{content:"";position:absolute;right:50px;bottom:-40px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.14)}.art span,.art small{position:relative;z-index:1}.body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{font-size:1.35rem}
+.body p{margin:0;color:var(--mute);font-size:.98rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tags span{font-size:.8rem;font-weight:600;background:var(--accsoft);color:var(--acc);padding:3px 10px;border-radius:999px}
+.body a{font-weight:600;color:var(--acc);text-decoration:none}
+.body a:hover{text-decoration:underline}
+/* timeline */
+.tl{margin-top:34px;border-left:2px solid var(--line);padding-left:28px;display:grid;gap:30px;max-width:760px}
+.tl div{position:relative}
+.tl div::before{content:"";position:absolute;left:-37px;top:8px;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#4a5a1a,#b5c23d);border:3px solid var(--bg)}
+.tl time{color:var(--acc2);font-weight:600;font-size:.9rem}
+.tl h3{font-size:1.3rem;margin:2px 0 6px}
+.tl p{margin:0;color:var(--mute)}
+/* contact */
+.contact{background:linear-gradient(120deg,#33401a,#5f7021 55%,#8a9a2b);color:#fff;border-radius:32px;padding:56px 40px;margin:0 0 56px}
+.contact h2{max-width:14ch}
+.contact .lead{color:rgba(255,255,255,.92)}
+.contact .btn{background:#fff;color:#232a12;border-color:#fff}
+.contact .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.contact .btn:hover{background:#232a12;border-color:#232a12;color:#fff}
+footer{padding:0 0 40px;color:var(--mute);font-size:.9rem;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;opacity:0;transition:.3s;z-index:30}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:860px){.hero .wrap,.grid2{grid-template-columns:1fr}nav a.l{display:none}section{padding:64px 0}.contact{padding:40px 24px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#top">Rabia<i>.</i></a>
+<a class="l" href="#about">About</a><a class="l" href="#skills">Skills</a><a class="l" href="#projects">Projects</a><a class="l" href="#journey">Journey</a>
+<button class="ib" id="theme" aria-label="Toggle light and dark theme">◐</button>
+<a class="btn" href="#contact">Let’s talk</a>
+</nav></div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<span class="tag">Open to entry-level roles · Karachi</span>
+<h1>Rabia <span>Sohail</span></h1>
+<p class="sub">Final-year BS Statistics with Finance student who turns raw data into clear reports, and clear ideas into good-looking design and AI content.</p>
+<div class="cta"><a class="btn" href="#projects">See my work</a><a class="btn ghost" href="https://github.com/rabiasohailahmed" target="_blank" rel="noopener">GitHub profile</a></div>
+</div>
+<div class="plot"><canvas id="cv" aria-label="Interactive scatter plot with a regression line that refits as you move your cursor"></canvas>
+<div class="hud">correlation r<br><b id="r">0.00</b></div>
+<div class="hint">Move to pull the data · click to add a point</div></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+<h2>Numbers for the logic, design for the story.</h2>
+<div class="grid2">
+<div>
+<p class="lead" style="margin-top:0">I study Statistics with Finance at Federal Urdu University of Arts, Science &amp; Technology. In class and lab I collect, clean and analyse data in SPSS, Excel, EViews and basic R, then present the findings with charts, tables and slides.</p>
+<p class="lead">Outside the lab I trained in graphic design (Photoshop and Illustrator) at Bano Qabil, and I’m now building AI skills through YouExcel Training’s “AI for Everyone”, including prompting with Claude. I learn fast, work well in teams and care about the details.</p>
+</div>
+<div class="stats">
+<div class="stat"><b>Final</b><span>year, BS Statistics with Finance</span></div>
+<div class="stat"><b>20</b><span>public GitHub repositories</span></div>
+<div class="stat"><b>8+</b><span>tools: SPSS, EViews, R, Excel, Adobe</span></div>
+<div class="stat"><b>3</b><span>areas: data, design, AI</span></div>
+</div></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>What I work with</h2>
+<p class="lead">Pick a track to see the tools and strengths behind it.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="chips" id="chips" aria-live="polite"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2>Projects from my GitHub</h2>
+<p class="lead">Live from my repositories. Filter by type, then open any card to see the code.</p>
+<div class="tabs" id="filters"></div>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section id="journey"><div class="wrap">
+<h2>My journey so far</h2>
+<div class="tl">
+<div><time>September 2026 – present</time><h3>Trainee, AI for Everyone — YouExcel Training, Karachi</h3><p>AI fundamentals, how AI projects run, generative AI and prompting with ChatGPT and Claude, business uses, and responsible AI.</p></div>
+<div><time>2024 – present</time><h3>Research &amp; Data Analysis project — Federal Urdu University</h3><p>Worked on a research proposal: collected and cleaned data, ran statistical analysis in SPSS and R, helped write the report and presented the results.</p></div>
+<div><time>2024 – present</time><h3>Graphic design training — Bano Qabil</h3><p>Posters and layouts in Adobe Photoshop and Illustrator, with a focus on composition, colour and visual hierarchy.</p></div>
+<div><time>2023 – present</time><h3>BS Statistics with Finance — Federal Urdu University</h3><p>Probability, sampling, econometrics, financial reporting, business analysis, audit and insurance, plus labs in SPSS, Excel, R and EViews.</p></div>
+</div></div></section>
+
+<section id="contact"><div class="wrap"><div class="contact">
+<h2>Have a role or project in mind?</h2>
+<p class="lead">I’m looking for an entry-level opportunity in data analysis, reporting, finance or AI content. Write to me and I’ll get back quickly.</p>
+<div class="cta">
+<button class="btn" id="copy">Copy email</button>
+<a class="btn ghost" href="mailto:rsohailahmed8900@gmail.com">Send an email</a>
+<a class="btn ghost" href="https://www.linkedin.com/in/rabiasohail-693293380" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn ghost" href="tel:+923182637754">0318-2637754</a>
+</div></div></div></section>
+</main>
+<footer>© 2026 Rabia Sohail · Karachi, Pakistan</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)};
+/* theme */
+$("#theme").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark";};
+/* copy */
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText("rsohailahmed8900@gmail.com");toast("Email copied")}catch(e){toast("rsohailahmed8900@gmail.com")}};
+/* skills */
+const skills={"Data & Statistics":["Microsoft Excel","SPSS","EViews","Basic R","Minitab","Data cleaning","Report preparation","Econometrics & time series"],
+"Design":["Adobe Photoshop","Adobe Illustrator","Poster design","Layout & colour","Sketching"],
+"AI & Content":["Prompting ChatGPT & Claude","Claude Skills","Generative AI basics","Responsible AI","AI for business"],
+"People":["Presentations","Communication","Teamwork","Problem solving","Attention to detail","Quick learner"]};
+const tabs=$("#tabs");
+function showSkills(k){tabs.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
+$("#chips").innerHTML=skills[k].map((s,i)=>`<span class="chip" style="animation-delay:${i*45}ms">${s}</span>`).join("")}
+Object.keys(skills).forEach(k=>{const b=document.createElement("button");b.className="tab";b.role="tab";b.dataset.k=k;b.textContent=k;b.onclick=()=>showSkills(k);tabs.append(b)});
+showSkills("Data & Statistics");
+/* projects */
+const G="https://github.com/rabiasohailahmed/";
+const P=[
+{n:"chatbot",t:"Chatbot",d:"A chatbot interface built for the web in HTML.",g:["Web","AI"],l:["HTML"],c:["#5f7021","#a3b533"]},
+{n:"Ai-Governance",t:"AI Governance",d:"A web project on responsible AI: bias, privacy, transparency and human oversight.",g:["Web","AI"],l:["HTML"],c:["#3d4a1c","#8a9a2b"]},
+{n:"-Patient-Flow-System",t:"Patient Flow System",d:"A system project on how patients move through care, from arrival to discharge.",g:["Data"],l:["System design"],c:["#a67c1a","#d9b84a"]},
+{n:"AI-Moblie-storege",t:"AI Mobile Storage",d:"A Python project exploring AI for mobile storage.",g:["AI","Python"],l:["Python"],c:["#4a5a1a","#9aaa3a"]}];
+const F=["All","Web","AI","Data","Python"];
+$("#filters").innerHTML=F.map((f,i)=>`<button class="tab" data-f="${f}" aria-selected="${!i}">${f}</button>`).join("");
+$("#cards").innerHTML=P.map(p=>`<article class="card" data-g="${p.g.join(",")}"><div class="art" style="--c1:${p.c[0]};--c2:${p.c[1]}"><span>${p.t}</span><small>${p.l[0]}</small></div><div class="body"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.g.map(x=>`<span>${x}</span>`).join("")}</div><a href="${G+p.n}" target="_blank" rel="noopener">View repository →</a></div></article>`).join("")+
+`<article class="card"><div class="art" style="--c1:#232a12;--c2:#5f7021"><span>+16 more</span><small>GitHub</small></div><div class="body"><h3>The full collection</h3><p>My profile lists 20 public repositories in total. Browse the rest there.</p><a href="${G.slice(0,-1)}" target="_blank" rel="noopener">Open GitHub profile →</a></div></article>`;
+$("#filters").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;$("#filters").querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));
+document.querySelectorAll("#cards .card[data-g]").forEach(c=>c.classList.toggle("hide",b.dataset.f!=="All"&&!c.dataset.g.split(",").includes(b.dataset.f)))};
+/* hero scatter */
+const cv=$("#cv"),ctx=cv.getContext("2d");let W,H,pts=[],m=null;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function seed(){pts=[];for(let i=0;i<46;i++){const x=Math.random();pts.push({x,y:.15+.7*x+(Math.random()-.5)*.28,hx:0,hy:0})}pts.forEach(p=>{p.hx=p.x;p.hy=p.y})}
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+function draw(){ctx.clearRect(0,0,W,H);const pad=34;const X=x=>pad+x*(W-2*pad),Y=y=>H-pad-y*(H-2*pad);
+ctx.strokeStyle=css("--line");ctx.lineWidth=1;for(let i=0;i<=4;i++){const v=pad+i*(W-2*pad)/4;ctx.beginPath();ctx.moveTo(v,pad);ctx.lineTo(v,H-pad);ctx.moveTo(pad,v);ctx.lineTo(W-pad,v);ctx.stroke()}
+if(m)pts.forEach(p=>{const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy);if(d<.28){p.x+=dx*.05;p.y+=dy*.05}else{p.x+=(p.hx-p.x)*.015;p.y+=(p.hy-p.y)*.015}});
+else pts.forEach(p=>{p.x+=(p.hx-p.x)*.03;p.y+=(p.hy-p.y)*.03});
+const n=pts.length,mx=pts.reduce((a,p)=>a+p.x,0)/n,my=pts.reduce((a,p)=>a+p.y,0)/n;
+let sxy=0,sxx=0,syy=0;pts.forEach(p=>{sxy+=(p.x-mx)*(p.y-my);sxx+=(p.x-mx)**2;syy+=(p.y-my)**2});
+const b=sxy/sxx,a=my-b*mx,r=sxy/Math.sqrt(sxx*syy);$("#r").textContent=(isFinite(r)?r:0).toFixed(2);
+ctx.strokeStyle=css("--acc");ctx.lineWidth=3;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(X(0),Y(a));ctx.lineTo(X(1),Y(a+b));ctx.stroke();
+const pal=["#6b7d24","#8a9a2b","#b5c23d","#d4a73a","#9cae4a"];pts.forEach((p,i)=>{ctx.fillStyle=pal[i%5];ctx.beginPath();ctx.arc(X(p.x),Y(p.y),5.5,0,7);ctx.fill()});
+if(m){ctx.strokeStyle=css("--acc");ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(X(m.x),Y(m.y),38,0,7);ctx.stroke();ctx.globalAlpha=1}}
+function pos(e){const r=cv.getBoundingClientRect(),pad=34;return{x:(e.clientX-r.left-pad)/(r.width-2*pad),y:1-(e.clientY-r.top-pad)/(r.height-2*pad)}}
+cv.addEventListener("pointermove",e=>m=pos(e));cv.addEventListener("pointerleave",()=>m=null);
+cv.addEventListener("pointerdown",e=>{const p=pos(e);pts.push({x:p.x,y:p.y,hx:p.x,hy:p.y});if(pts.length>90)pts.shift()});
+addEventListener("resize",size);seed();size();
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+(function loop(){draw();if(!still)requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
